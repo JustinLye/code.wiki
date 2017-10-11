@@ -1,10 +1,12 @@
-# Objective
+# Overview
+## Objective
 The goal of this project is to create a base system to launch future graphically projects from. The system will allow for a variety of inputs such as vertex data points, texture files, and shaders to be easily input from XML configuration files. The system uses information in the configuration files to initialize an openGL environment. The idea is all shaders, shapes, and textures can be created and added to the openGL system from a single function call. 
 
-# Status
+## Status
 The current focus of the project is implementation of gathering all necessary information from configuration files.
 
-# Overview
+# System Summary
+## Components and Configurations
 The graphics system relies on [components](https://github.com/jlyee/code/blob/master/include/graphics/Component.h), [component builders](https://github.com/jlyee/code/blob/master/include/graphics/Component_builder.h), and [component connectors](https://github.com/jlyee/code/blob/master/include/graphics/Component_connector.h). Components generally just hold variable data. Component builders will create a map of a given component type based on content of a configuration file. The configuration file must be formed specifically for the component being built. Component connectors *glue* together simple components that were previously generated. Connectors will do the *gluing* using a configuration file and one or more component maps. The configuration file will provide the Id of various components being connected. A copy of the component is the retrieved from the corresponding component map.
 
 Components are defined in XML files. No XML standard is adhered to. A single configuration is intended to define one [*type* of component](https://github.com/jlyee/code/wiki/Graphics-Component-Types). Meaning, one configuration file can provide the file path of 100 image files (i.e. a texture image component *see below*), but it cannot provide 100 image file paths and 50 shader file paths. The image and shader file paths are defined in separate configuration files.
