@@ -19,7 +19,7 @@ Components are defined in XML files. No XML standard is adhered to. A single con
 ...
 ...
 <TextureImage>
-    <Id>1425</Id> <!-- Id's do not need to follow any sequence, they only need to be unique```
+    <Id>1425</Id> <!-- Id's do not need to follow any sequence, they only need to be unique -->
     <Path>C:\\path\\to\\really-awesome-space-background.tiff</Path>
 </TextureImage>
 ```
