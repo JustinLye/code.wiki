@@ -25,7 +25,7 @@ Components are defined in XML files. No XML standard is adhered to. A single con
 ```
 
 ## Hierarchy and Initialization Flow
-The basic structure of the system is all relevant data like vertex points, shader file paths, etc. are defined in configuration files. The simplest of the configuration files represent components. Class objects with the suffix **CMP** represent low-level components that generally just hold data.
+The basic structure of the system is all relevant data like vertex points, shader file paths, etc. are defined in configuration files. Class objects with the suffix **CMP** represent low-level components that generally just hold data.
 
 System initialization begins by constructing all simple-level components. Class objects with the suffix **BLDR** are *component builders*. The configuration file example above defines all texture image components to be made available in the application. These image file paths are stored/represented by ```Texture_imageCMP``` class objects. The entire purpose of [```Texture_imageCMP```](https://github.com/jlyee/code/blob/master/include/graphics/Texture_imageCMP.h) is to hold a file path and allow that file path to be referenced by an Id. An Id that is unique to all other [```Texture_imageCMP```](https://github.com/jlyee/code/blob/master/include/graphics/Texture_imageCMP.h) objects. [```Texture_imageBLDR```](https://github.com/jlyee/code/blob/master/include/graphics/Texture_imageBLDR.h) (sort of a [```Texture_imageCMP```](https://github.com/jlyee/code/blob/master/include/graphics/Texture_imageCMP.h) factory) will use a configuration file to generate a map of ``` Texture_imageCMP``` objects where Id is the key. For example:
 ```cpp
