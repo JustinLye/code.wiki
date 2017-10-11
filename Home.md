@@ -1,5 +1,4 @@
 Repository documentation
 
 # Project Home Pages
-
-    * Graphics
+* [Graphics](https://github.com/jlyee/code/wiki/Graphics)
