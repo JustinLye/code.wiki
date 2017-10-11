@@ -27,7 +27,7 @@ Components are defined in XML files. No XML standard is adhered to. A single con
 ## Hierarchy and Initialization Flow
 The basic structure of the system is all relevant data like vertex points, shader file paths, etc. are defined in configuration files. The simplest of the configuration files represent components. Class objects with the suffix **CMP** represent low-level components that generally just hold data.
 
-System initialization begins by constructing all simple-level components. Class objects with the suffix **BLDR** are *component builders*. The XML snippet above defines two ```Texture_imageCMP``` components. These components provide a reference to an image file. ```Texture_imageBLDR``` (sort of a ```Texture_imageCMP``` factory) will use a configuration file to generate a map of ``` Texture_imageCMP``` objects where Id is the key. For example:
+System initialization begins by constructing all simple-level components. Class objects with the suffix **BLDR** are *component builders*. The configuration file example above defines all texture image components to be made available in the application. These image file paths are stored/represented by ```Texture_imageCMP``` class objects. The entire purpose of ```Texture_imageCMP``` is to hold a file path and allow that file path to be referenced by an Id. An Id that is unique to all other ```Texture_imageCMP``` objects. ```Texture_imageBLDR``` (sort of a ```Texture_imageCMP``` factory) will use a configuration file to generate a map of ``` Texture_imageCMP``` objects where Id is the key. For example:
 ```cpp
 #include "Texture_imageBLDR.h"
 
@@ -41,5 +41,3 @@ void some_function()
 }
 
 ```
-
-Simple components provide some value such as a file path and nothing more. Composite components are generally just a collection of simple components. A composite component may provide information like a file path or window hint, but what differntiates a composite component from a simple component is composite components also specify the id of one or more simple components.
