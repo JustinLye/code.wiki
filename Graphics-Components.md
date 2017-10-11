@@ -1,10 +1,10 @@
 # Components
 
-The graphics systems relies on components, component builders, and component connectors. Components generally just hold variable data. Component builder will create a map of a given component type based on content of a configuration file (configuration file must be formed specifically for that related component being built). Component connectors *glue* together simple components that were previously generated. The will usually do the *glue* using a configuration file and one or more component maps. The configuration file will provide the Id of various components being connected. A copy of the component is the retrieved from the corresponding component map.
+## Overview
+The graphics systems relies on components, component builders, and component connectors. Components generally just hold variable data. Component builders will create a map of a given component type based on content of a configuration file. The configuration file must be formed specifically for the component being built). Component connectors *glue* together simple components that were previously generated. Connectors will do the *gluing* using a configuration file and one or more component maps. The configuration file will provide the Id of various components being connected. A copy of the component is the retrieved from the corresponding component map.
 
-The basic structure of the system is all relevant data like vertex points, shader file paths, etc. are defined in configuration files. The simplest of the configuration files represent components. Class objects with the suffic **CMP** represent low-level components that generally just hold data.
-
-System initaliziation begins by constructing all simple-level components. Class objects with the suffix **BLDR** are *component builders* list of each image to be used in the application and where to find it. **Every component in every configuration file must have an** ```<Id>``` **tag that is unique to that configuration file**. For example, a configuration file for all ```Texture_imageCMP``` (CMP-->Component) will look like the following:
+## Construction Flow
+**Every component (simple to functional) must have an** ```<Id>``` **tag that is unique to that configuration file**. For example, a configuration file for all ```Texture_imageCMP``` (CMP-->Component) will look like the following:
 ```xml
 <TextureImage>
    <Id>1</Id>
@@ -15,7 +15,9 @@ System initaliziation begins by constructing all simple-level components. Class 
    <Path>C:\\path\\to\\another-image.png</Path> <!-- if windows -->
 </TextureImage>
 ```
-The builder of that component, ```Texture_imageBLDR``` will use a configuration file to generate a map of ``` Texture_imageCMP``` objects where Id is the key. For example:
+The basic structure of the system is all relevant data like vertex points, shader file paths, etc. are defined in configuration files. The simplest of the configuration files represent components. Class objects with the suffix **CMP** represent low-level components that generally just hold data.
+
+System initialization begins by constructing all simple-level components. Class objects with the suffix **BLDR** are *component builders*. The XML snippet above defines two ```Texture_imageCMP``` components. These components provide a reference to an image file. ```Texture_imageBLDR``` (sort of a ```Texture_imageCMP``` factory) will use a configuration file to generate a map of ``` Texture_imageCMP``` objects where Id is the key. For example:
 ```cpp
 #include "Texture_imageBLDR.h"
 
